@@ -21,10 +21,12 @@ const jwtAdminMiddleware = (req, res, next) => {
     
 
     try {
-        const jwtResponse = jwt.verify(token, process.env.sk)
+        const rawSecret = process.env.sk || ''
+        const secret = rawSecret.replace(/^['"]+|['"]+$/g, '') || 'secretKey'
+        const jwtResponse = jwt.verify(token, secret)
         console.log(jwtResponse)
         req.payload = jwtResponse.userMail
-        if(req.payload=="bookadmin@gmail.com"){
+        if(req.payload=="admin"){
             return next()
         }else{
             return res.status(401).json({ error: "Invalid user." })

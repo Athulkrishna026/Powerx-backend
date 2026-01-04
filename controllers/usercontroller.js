@@ -8,7 +8,7 @@ const jwt = require('jsonwebtoken')
 
 exports.registerController = async (req, res) => {
     // logic
-    const { username, email, password } = req.body
+    const { username, email, password, address, mob, aadhar } = req.body
     console.log(username, email, password);
 
     // errr handling
@@ -19,7 +19,7 @@ exports.registerController = async (req, res) => {
             res.status(400).json("Already registered user..")
         } else {
             const newUser = new users({
-                username, email, password,profile:""
+                username, email, password, profile:"", address, mob, aadhar
             })
             await newUser.save() //save to mongodb
             res.status(200).json(newUser)
@@ -158,5 +158,39 @@ exports.userUpdateProfileController = async (req, res) => {
     } catch (err) {
         res.status(500).json(err)
 
+    }
+}
+
+exports.getUserCount = async (req, res) => {
+  try {
+    const count = await users.countDocuments()
+        res.status(200).json({ totalUsers: count })
+  } catch (error) {
+    res.status(500).json(error)
+  }
+}
+
+exports.deleteAUserController = async (req, res) => {
+    console.log("Inside deleteAUserController");
+    const { id } = req.params
+    console.log(id);
+    try {
+
+        await users.findByIdAndDelete({ _id: id })
+        res.status(200).json("delete Successfully")
+
+    } catch (err) {
+        res.status(500).json(err)
+    }
+}
+
+exports.getUserProfile = async (req, res) => {
+    try {
+        const email = req.payload
+        const userDetails = await users.findOne({ email }).select('-password')
+        if (!userDetails) return res.status(404).json({ error: 'User not found' })
+        res.status(200).json(userDetails)
+    } catch (err) {
+        res.status(500).json(err)
     }
 }

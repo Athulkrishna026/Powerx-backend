@@ -19,6 +19,18 @@ const userSchema=new mongoose.Schema({
     profile:{
         type:String
     },
+    address:{
+        type:String,
+        required:true
+    },
+    mob:{
+        type:Number,
+        required:true
+    },
+    aadhar:{
+        type:Number,
+        required:true
+    },
     bio:{
         type:String,
         default:"user"

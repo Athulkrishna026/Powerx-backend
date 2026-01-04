@@ -21,7 +21,9 @@ const jwtMiddleware = (req, res, next) => {
     
 
     try {
-        const jwtResponse = jwt.verify(token, process.env.sk)
+        const rawSecret = process.env.sk || ''
+        const secret = rawSecret.replace(/^['"]+|['"]+$/g, '') || 'secretKey'
+        const jwtResponse = jwt.verify(token, secret)
         console.log(jwtResponse)
         req.payload = jwtResponse.userMail
         return next()

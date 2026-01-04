@@ -1,49 +1,29 @@
-// import dotenv
+require("dotenv").config();
+require("./dBconnection");
 
-require("dotenv").config()
+const express = require("express");
+const cors = require("cors");
 
-// import DBfile
-require('./dBconnection')
+const route = require("./routes");
 
+const bookStoreServer = express();
 
-// import express 
-const express=require("express")
+bookStoreServer.use(cors());
+bookStoreServer.use(express.json());
 
-// import cors
-const cors=require("cors")
+bookStoreServer.use("/uploads", express.static("./uploads"));
 
-// import route
-const route=require("./routes")
+bookStoreServer.use(route);
 
-// import middleware
-// const appMiddleware=require('./middleware/appMiddleware')
-
-
-
-// create server 
-const bookStoreServer=express()
-
-
-// server using cors
-bookStoreServer.use(cors())
-bookStoreServer.use(express.json())// parse json -- middleware
-// bookStoreServer.use(appMiddleware) //--middleware
-
-// exporting upload folder
-bookStoreServer.use("/uploads",express.static("./uploads"))
-bookStoreServer.use(route)
-
-
-
-// create port 
 const PORT = process.env.PORT || 4000;
 
-bookStoreServer.listen(PORT,()=>{
-    console.log(`Server running in ${PORT}`);
-    
-})
+bookStoreServer.listen(PORT, () => {
+  console.log(`Server running in ${PORT}`);
+});
 
-bookStoreServer.get("/",(req,res)=>{
-    res.status(200).send("<h1>Server started......</h1>")
-})
+bookStoreServer.get("/", (req, res) => {
+  res.status(200).send("<h1>Server started......</h1>");
+});
+
+console.log(process.env.EMAIL_USER);
 
