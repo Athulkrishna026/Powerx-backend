@@ -468,22 +468,145 @@ exports.markPaymentDone = async (req, res) => {
     // 2️⃣ SEND EMAIL AFTER PAYMENT SUCCESS
     await sendMail({
       to: booking.userEmail,
-      subject: "Payment Successful & Booking Confirmed ✅",
-      html: `
-        <h2>Booking Confirmed</h2>
-        <p>Hello <b>${booking.userName}</b>,</p>
+      subject: "Payment Successful ✅",
+      html: `<div style="
+  margin:0;
+  padding:0;
+  background:#0f172a;
+  font-family:Arial, Helvetica, sans-serif;
+">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:40px 10px;">
 
-        <p>Your payment has been successfully completed.</p>
+        <!-- MAIN CARD -->
+        <table width="100%" cellpadding="0" cellspacing="0" style="
+          max-width:600px;
+          background:#ffffff;
+          border-radius:16px;
+          overflow:hidden;
+          box-shadow:0 20px 40px rgba(0,0,0,0.25);
+        ">
 
-        <ul>
-          <li><b>Tool:</b> ${booking.toolId.title}</li>
-          <li><b>Start Date:</b> ${new Date(booking.startDate).toDateString()}</li>
-          <li><b>End Date:</b> ${new Date(booking.endDate).toDateString()}</li>
-          <li><b>Total Paid:</b> ₹${booking.totalAmount}</li>
-          <li><b>Status:</b> ${booking.status}</li>
-        </ul>
+          <!-- HEADER -->
+          <tr>
+            <td style="
+              background:linear-gradient(135deg,#2563eb,#4f46e5);
+              padding:28px;
+              text-align:center;
+              color:#ffffff;
+            ">
+              <h1 style="margin:0;font-size:24px;letter-spacing:1px;">
+                PowerX
+              </h1>
+              <p style="margin:8px 0 0;font-size:14px;opacity:0.9;">
+                Premium Tool Rental Service
+              </p>
+            </td>
+          </tr>
 
-        <p>Thank you for choosing our service 🙌</p>
+          <!-- CONTENT -->
+          <tr>
+            <td style="padding:32px;color:#111827;">
+              <h2 style="
+                margin-top:0;
+                font-size:20px;
+                color:#1f2937;
+              ">
+                Payment Completed Successfully 💳✅
+              </h2>
+
+              <p style="font-size:15px;line-height:1.6;">
+                Hello <b>${booking.userName}</b>,
+              </p>
+
+              <p style="font-size:15px;line-height:1.6;">
+                We’re happy to inform you that your payment has been
+                <b>successfully completed</b>. Below are your payment details:
+              </p>
+
+              <!-- DETAILS CARD -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="
+                background:#f9fafb;
+                border-radius:12px;
+                margin:24px 0;
+              ">
+                <tr>
+                  <td style="padding:18px;">
+                    <p style="margin:8px 0;font-size:14px;">
+                      <b>🔧 Tool:</b> ${booking.toolId.title}
+                    </p>
+                    <p style="margin:8px 0;font-size:14px;">
+                      <b>📅 Start Date:</b>
+                      ${new Date(booking.startDate).toDateString()}
+                    </p>
+                    <p style="margin:8px 0;font-size:14px;">
+                      <b>📅 End Date:</b>
+                      ${new Date(booking.endDate).toDateString()}
+                    </p>
+                    <p style="margin:8px 0;font-size:14px;">
+                      <b>💰 Total Paid:</b>
+                      <span style="color:#2563eb;font-weight:bold;">
+                        ₹${booking.totalAmount}
+                      </span>
+                    </p>
+                    <p style="margin:8px 0;font-size:14px;">
+                      <b>📌 Status:</b>
+                      <span style="color:#16a34a;font-weight:bold;">
+                        ${booking.status}
+                      </span>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- CTA -->
+              <div style="text-align:center;margin:30px 0;">
+                <a href="#"
+                  style="
+                    background:linear-gradient(135deg,#2563eb,#4f46e5);
+                    color:#ffffff;
+                    padding:12px 26px;
+                    border-radius:30px;
+                    text-decoration:none;
+                    font-size:14px;
+                    font-weight:bold;
+                    display:inline-block;
+                  ">
+                  View My Rentals
+                </a>
+              </div>
+
+              <p style="font-size:14px;color:#374151;">
+                Thank you for choosing <b>PowerX</b> 🙌  
+                <br />
+                We appreciate your trust in our service.
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="
+              background:#f3f4f6;
+              padding:18px;
+              text-align:center;
+              font-size:12px;
+              color:#6b7280;
+            ">
+              © ${new Date().getFullYear()} PowerX Tool Rentals  
+              <br />
+              Reliable • Professional • Affordable
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</div>
+
       `,
     });
 

@@ -74,6 +74,8 @@ route.post("/add-feed", jwtMiddleware, feedbackController.addFeedback);
 
 
 
+
+
 // .........admin........
 
 route.get("/admin-all-books",bookController.getAllAdminBooks)
@@ -116,6 +118,8 @@ route.put(
 );
 
 route.get("/rentals-count", jwtAdminMiddleware, rentController.getTotalRentals);
+
+route.get("/feedback-count", jwtAdminMiddleware, feedbackController.getTotalFeeds);
 
 route.get("/all-feed", jwtMiddleware, feedbackController.getAllFeedbacks);
 
